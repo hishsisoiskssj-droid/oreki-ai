@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -22,6 +21,7 @@ footer{color:#756b80;font-size:11px;text-align:center;margin-top:30px}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}main{padding:18px 15px 95px}.mobile-nav{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:5;background:#130f1b;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.mobile-nav button{background:transparent;border:0;color:#a99eb6;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px}.mobile-nav button.active{color:#c6a8ff}.mobile-nav span{font-size:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.topbar{align-items:flex-start}.status{display:none}}
 @media(max-width:560px){.three{grid-template-columns:1fr}.stat-value{font-size:22px}.card{padding:14px}.topbar h1{font-size:22px}.top-actions .iconbtn{padding:8px}.sub{max-width:230px}}
 @media(min-width:901px) and (max-width:1150px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+
 .auth-card{margin:0 0 18px;background:linear-gradient(145deg,#211a2c,#17131f);border:1px solid var(--line);border-radius:17px;padding:16px}
 .auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -139,9 +139,11 @@ renderTasks();renderMemories();
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').hidden=false});document.getElementById('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt=null;document.getElementById('installBtn').hidden=true};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
+
 // Supabase Authentication: this connects account sign-up/sign-in only.
 // The publishable key is designed for browser use; never place a secret/service_role key here.
-const OREKI_SUPABASE_URL = 'https://vqcmlpxfykesjqoeekyq.supabase.co';
+const OREKI_SUPABASE_URL = 'https://omxnrzzmwjgoqfgeyghz.supabase.co';
+const OREKI_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Kzsmk7cq-LOY6X66WL5uNg_SvwSex4F';
 let orekiSupabase = null;
 const authStatusEl = document.getElementById('authStatus');
 const authKeyInput = document.getElementById('supabasePublishableKey');
@@ -180,39 +182,60 @@ function initOrekiSupabase(key){
     return false;
   }
 }
-const savedPublishableKey = localStorage.getItem('oreki_supabase_publishable_key') || '';
-if(savedPublishableKey){
-  authKeyInput.value = savedPublishableKey;
-  initOrekiSupabase(savedPublishableKey);
-}
+// Use the Publishable key belonging to the correct Supabase project.
+// This key is intended for browser use. Never put a Secret/service_role key here.
+authKeyInput.value = OREKI_SUPABASE_PUBLISHABLE_KEY;
+document.getElementById('authKeyArea').hidden = true;
+initOrekiSupabase(OREKI_SUPABASE_PUBLISHABLE_KEY);
+
+// Keep the manual key-save control available only as a fallback if the public key is rotated.
 document.getElementById('saveSupabaseKey').addEventListener('click',()=>{
   const key = authKeyInput.value.trim();
   if(!key.startsWith('sb_publishable_')){
-    setAuthStatus('المفتاح غير صحيح. استخدم Publishable Key الذي يبدأ عادةً بـ sb_publishable_، ولا تستخدم Secret Key.', true);
+    setAuthStatus('المفتاح غير صحيح. استخدم Publishable Key فقط، ولا تستخدم Secret Key.', true);
     return;
   }
   localStorage.setItem('oreki_supabase_publishable_key', key);
   initOrekiSupabase(key);
 });
 async function runOrekiAuth(action){
-  if(!orekiSupabase){setAuthStatus('أدخل مفتاح Publishable وأعد إعداد الاتصال أولاً.', true);return;}
+  if(!orekiSupabase){setAuthStatus('لم يجهز اتصال Supabase بعد. أعد تحميل الصفحة بعد التأكد من الإنترنت.', true);return;}
   const email=document.getElementById('authEmail').value.trim();
   const password=document.getElementById('authPassword').value;
   if(!email || !password){setAuthStatus('أدخل البريد الإلكتروني وكلمة المرور أولاً.', true);return;}
   if(password.length < 6){setAuthStatus('كلمة المرور يجب أن تكون 6 أحرف على الأقل.', true);return;}
   setAuthStatus('جارٍ تنفيذ الطلب...');
-  let result;
-  if(action==='signup'){
-    result=await orekiSupabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin + window.location.pathname}});
-    if(!result.error && !result.data.session){
-      setAuthStatus('تم إرسال طلب إنشاء الحساب. افحص بريدك الإلكتروني لتأكيد الحساب، ثم ارجع وسجّل الدخول.');
+  try{
+    let result;
+    if(action==='signup'){
+      result=await orekiSupabase.auth.signUp({email,password,options:{emailRedirectTo:'https://hishsisoiskssj-droid.github.io/oreki-ai/'}});
+    }else{
+      result=await orekiSupabase.auth.signInWithPassword({email,password});
+    }
+    if(result.error){setAuthStatus('لم تكتمل العملية: ' + result.error.message, true);return;}
+    const user=result.data && result.data.user;
+    const session=result.data && result.data.session;
+    if(action==='signup'){
+      if(session && session.user){
+        updateAuthUI(session);
+        setAuthStatus('تم إنشاء الحساب وتسجيل الدخول بنجاح.');
+        return;
+      }
+      if(user){
+        setAuthStatus('تم استلام طلب إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع لتسجيل الدخول.');
+        return;
+      }
+      setAuthStatus('لم يؤكد Supabase إنشاء الحساب. لم يتم إنشاء حساب ظاهر؛ تحقق من إعدادات المشروع وحاول لاحقاً.', true);
       return;
     }
-  }else{
-    result=await orekiSupabase.auth.signInWithPassword({email,password});
+    if(session && session.user){
+      updateAuthUI(session);
+      return;
+    }
+    setAuthStatus('لم يرجع Supabase جلسة تسجيل دخول. تحقق من البريد وكلمة المرور.', true);
+  }catch(err){
+    setAuthStatus('حدث خطأ أثناء الاتصال: ' + (err && err.message ? err.message : 'خطأ غير معروف'), true);
   }
-  if(result.error){setAuthStatus('لم تكتمل العملية: ' + result.error.message, true);return;}
-  updateAuthUI(result.data.session);
 }
 document.getElementById('signUpBtn').addEventListener('click',()=>runOrekiAuth('signup'));
 document.getElementById('signInBtn').addEventListener('click',()=>runOrekiAuth('signin'));
@@ -222,6 +245,6 @@ document.getElementById('signOutBtn').addEventListener('click',async()=>{
   if(error)setAuthStatus('تعذر تسجيل الخروج: ' + error.message,true);
   else{document.getElementById('authPassword').value='';setAuthStatus('تم تسجيل الخروج.');updateAuthUI(null);}
 });
+
 </script>
-</body>
-</html>
+</body></html>
