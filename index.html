@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -21,7 +22,6 @@ footer{color:#756b80;font-size:11px;text-align:center;margin-top:30px}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}main{padding:18px 15px 95px}.mobile-nav{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:5;background:#130f1b;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.mobile-nav button{background:transparent;border:0;color:#a99eb6;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px}.mobile-nav button.active{color:#c6a8ff}.mobile-nav span{font-size:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.topbar{align-items:flex-start}.status{display:none}}
 @media(max-width:560px){.three{grid-template-columns:1fr}.stat-value{font-size:22px}.card{padding:14px}.topbar h1{font-size:22px}.top-actions .iconbtn{padding:8px}.sub{max-width:230px}}
 @media(min-width:901px) and (max-width:1150px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-
 .auth-card{margin:0 0 18px;background:linear-gradient(145deg,#211a2c,#17131f);border:1px solid var(--line);border-radius:17px;padding:16px}
 .auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -139,7 +139,6 @@ renderTasks();renderMemories();
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').hidden=false});document.getElementById('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt=null;document.getElementById('installBtn').hidden=true};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
-
 // Supabase Authentication: this connects account sign-up/sign-in only.
 // The publishable key is designed for browser use; never place a secret/service_role key here.
 const OREKI_SUPABASE_URL = 'https://vqcmlpxfykesjqoeekyq.supabase.co';
@@ -223,6 +222,6 @@ document.getElementById('signOutBtn').addEventListener('click',async()=>{
   if(error)setAuthStatus('تعذر تسجيل الخروج: ' + error.message,true);
   else{document.getElementById('authPassword').value='';setAuthStatus('تم تسجيل الخروج.');updateAuthUI(null);}
 });
-
 </script>
-</body></html>
+</body>
+</html>
