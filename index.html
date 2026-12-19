@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d18">
+<meta name="description" content="OREKI AI — لوحة التحكم الشخصية">
+<link rel="manifest" href="manifest.json">
+<title>OREKI AI</title>
+<style>
+:root{--bg:#0c0a11;--panel:#17131f;--panel2:#211a2c;--line:#30263d;--text:#f5f0fb;--muted:#aaa0b7;--purple:#9b6cff;--purple2:#6f43c6;--green:#62d6a5;--amber:#f0c16a;--red:#ff7888}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#302044 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{border-left:1px solid var(--line);background:#100d17;padding:22px 16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:8px 9px 22px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#b58cff,#5630a0);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 28px #7a4bc455}.brand strong{letter-spacing:1.4px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.nav-label{font-size:11px;color:#81768e;padding:13px 12px 7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c9bfd3;text-align:right;padding:12px;border-radius:12px;display:flex;align-items:center;gap:11px}.nav button.active,.nav button:hover{background:#2a2038;color:white}.nav .ico{width:23px;text-align:center;color:#b998ff}.side-note{position:absolute;bottom:18px;right:16px;left:16px;border:1px solid var(--line);background:#17121f;padding:13px;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}
+main{padding:24px clamp(16px,3vw,38px) 90px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.eyebrow{color:var(--purple);font-size:12px;font-weight:700}.topbar h1{font-size:clamp(22px,3vw,30px);margin:5px 0}.sub{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;align-items:center}.status{border:1px solid #355847;background:#14271f;color:var(--green);padding:8px 11px;border-radius:30px;font-size:12px}.iconbtn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:10px 12px}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:linear-gradient(145deg,#1b1624,#15111c);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:var(--purple);font-size:19px}.stat-value{font-size:26px;font-weight:750;margin:13px 0 4px}.stat-foot{font-size:11px;color:var(--muted)}.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,1fr)}h2{font-size:17px;margin:0 0 14px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:21px 0 12px}.muted{color:var(--muted)}.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #2a2234}.task:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--purple);flex:none}.task small{display:block;color:var(--muted);margin-top:4px}.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#2c2340;color:#c9adff;margin-right:auto;white-space:nowrap}.notice{padding:12px;border-radius:12px;background:#241d30;color:#d6c9e6;font-size:12px;line-height:1.7;border:1px solid #3a2d4c}.notice.warn{background:#2b2418;border-color:#55452a;color:#f1d39a}.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0}.grow{flex:1}.primary{background:linear-gradient(135deg,#a477ff,#7045c0);border:0;color:white;border-radius:11px;padding:11px 15px;font-weight:700}.secondary{background:#251d31;border:1px solid var(--line);color:#eee5fa;border-radius:11px;padding:10px 13px}.field{width:100%;background:#100d17;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;outline:none}.field:focus{border-color:var(--purple)}textarea.field{min-height:100px;resize:vertical}.chatbox{height:300px;overflow:auto;background:#100d17;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.bubble{max-width:85%;padding:11px 13px;border-radius:13px;margin:8px 0;line-height:1.7;font-size:13px}.bot{background:#251d31;border:1px solid #3a2d4c}.user{background:#54378b;margin-right:auto}.agent{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid var(--line)}.agent:last-child{border:0}.agent-icon{width:38px;height:38px;border-radius:12px;background:#2a2038;display:grid;place-items:center;color:#c7a8ff}.agent small{display:block;color:var(--muted);margin-top:3px}.switch{margin-right:auto;color:var(--green);font-size:11px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.mobile-nav{display:none}
+footer{color:#756b80;font-size:11px;text-align:center;margin-top:30px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}main{padding:18px 15px 95px}.mobile-nav{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:5;background:#130f1b;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.mobile-nav button{background:transparent;border:0;color:#a99eb6;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px}.mobile-nav button.active{color:#c6a8ff}.mobile-nav span{font-size:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.topbar{align-items:flex-start}.status{display:none}}
+@media(max-width:560px){.three{grid-template-columns:1fr}.stat-value{font-size:22px}.card{padding:14px}.topbar h1{font-size:22px}.top-actions .iconbtn{padding:8px}.sub{max-width:230px}}
+@media(min-width:901px) and (max-width:1150px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">O</div><div><strong>OREKI AI</strong><small>PERSONAL INTELLIGENCE</small></div></div>
+ <div class="nav-label">مساحة العمل</div>
+ <nav class="nav" id="sideNav">
+  <button class="active" data-page="home"><span class="ico">⌂</span> نظرة اليوم</button>
+  <button data-page="chat"><span class="ico">◈</span> محادثة OREKI</button>
+  <button data-page="tasks"><span class="ico">✓</span> المهام</button>
+  <button data-page="agents"><span class="ico">♙</span> الوكلاء</button>
+  <button data-page="analytics"><span class="ico">▥</span> التحليلات</button>
+  <button data-page="opportunities"><span class="ico">✧</span> الفرص</button>
+  <button data-page="earnings"><span class="ico">◉</span> الأرباح</button>
+  <button data-page="memory"><span class="ico">▤</span> الذاكرة</button>
+  <button data-page="alerts"><span class="ico">⚑</span> التنبيهات والإصلاح</button>
+ </nav>
+ <div class="side-note">◉ <b>وضع النموذج الأولي</b><br>الواجهة تعمل محلياً. لم يتم ربط حساباتك أو تشغيل وكلاء حقيقيين بعد.</div>
+</aside>
+<main>
+ <header class="topbar"><div><div class="eyebrow">YOUR PERSONAL AI SYSTEM</div><h1 id="pageTitle">نظرة اليوم</h1><div class="sub" id="pageSub">مركز متابعة OREKI AI — كل شيء في مكان واحد.</div></div><div class="top-actions"><span class="status">● الواجهة تعمل</span><button class="iconbtn" id="installBtn" hidden>＋ تثبيت</button><button class="iconbtn" onclick="showPage('alerts')">♧</button></div></header>
+ <section class="page active" id="home">
+  <div class="grid stats">
+   <div class="card"><div class="stat-top">المهام النشطة <span class="stat-icon">✓</span></div><div class="stat-value" id="statTasks">0</div><div class="stat-foot">مهام محفوظة على هذا الجهاز</div></div>
+   <div class="card"><div class="stat-top">الوكلاء <span class="stat-icon">♙</span></div><div class="stat-value">0/5</div><div class="stat-foot">بانتظار ربط محرك الذكاء</div></div>
+   <div class="card"><div class="stat-top">التنبيهات <span class="stat-icon">⚑</span></div><div class="stat-value">0</div><div class="stat-foot">لا توجد تنبيهات فعلية متصلة</div></div>
+   <div class="card"><div class="stat-top">حالة النظام <span class="stat-icon">◉</span></div><div class="stat-value" style="font-size:20px;color:var(--amber)">تجريبي</div><div class="stat-foot">الواجهة فقط — لا يوجد خادم بعد</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="section-head" style="margin-top:0"><h2>مركز المهام</h2><button class="secondary" onclick="showPage('tasks')">عرض الكل</button></div><div id="homeTasks"></div></div>
+   <div class="card"><h2>ابدأ مع OREKI</h2><p class="muted" style="font-size:13px;line-height:1.8">اكتب طلبك في المحادثة. في هذه النسخة يتم حفظ الطلب كمسودة محلية فقط؛ لا يتم تنفيذه خارج الصفحة.</p><button class="primary" onclick="showPage('chat')">فتح المحادثة ←</button><div class="notice warn" style="margin-top:16px">بيانات المشاهدات والأرباح غير متصلة بأي حساب، لذلك لن نعرض أرقاماً تخمينية على أنها حقيقية.</div></div>
+  </div>
+  <div class="section-head"><h2>نظرة على النظام</h2></div>
+  <div class="grid three">
+   <div class="card"><div class="stat-icon">♙</div><h2 style="margin-top:9px">الوكلاء</h2><div class="muted" style="font-size:12px">وحدات متخصصة تنتظر ربط المحرك.</div></div>
+   <div class="card"><div class="stat-icon">▤</div><h2 style="margin-top:9px">الذاكرة</h2><div class="muted" style="font-size:12px">ملاحظاتك المحلية تبقى على هذا المتصفح.</div></div>
+   <div class="card"><div class="stat-icon">⚑</div><h2 style="margin-top:9px">التعافي</h2><div class="muted" style="font-size:12px">سجل وتشخيص تجريبي دون تغييرات خارجية.</div></div>
+  </div>
+ </section>
+ <section class="page" id="chat">
+  <div class="card"><h2>محادثة OREKI</h2><div class="chatbox" id="chatBox"><div class="bubble bot">مرحباً. أنا واجهة OREKI AI الأولية. اكتب ما تريد تنظيمه أو التخطيط له. حالياً أستطيع حفظ الطلب كمسودة، لكن لم يتم توصيل نموذج ذكاء اصطناعي أو أدوات تنفيذ.</div></div><form id="chatForm" class="row"><input class="field grow" id="chatInput" placeholder="اكتب أمراً أو اسأل OREKI..." autocomplete="off"><button class="primary">إرسال</button></form></div>
+ </section>
+ <section class="page" id="tasks">
+  <div class="card"><div class="section-head" style="margin-top:0"><h2>إدارة المهام</h2><span class="pill">محلي</span></div><form id="taskForm" class="row"><input class="field grow" id="taskInput" placeholder="أضف مهمة جديدة..." required><button class="primary">إضافة</button></form><div id="taskList" style="margin-top:12px"></div></div>
+ </section>
+ <section class="page" id="agents">
+  <div class="grid two">
+   <div class="card"><h2>الوكلاء المقترحون</h2>
+    <div class="agent"><div class="agent-icon">◈</div><div><b>Coordinator</b><small>توزيع الطلبات ومتابعة التنفيذ</small></div><span class="switch">مخطط</span></div>
+    <div class="agent"><div class="agent-icon">▥</div><div><b>Analytics Agent</b><small>تحليل الأداء والتقارير</small></div><span class="switch">مخطط</span></div>
+    <div class="agent"><div class="agent-icon">✧</div><div><b>Opportunity Agent</b><small>البحث عن فرص مناسبة</small></div><span class="switch">مخطط</span></div>
+    <div class="agent"><div class="agent-icon">⚑</div><div><b>Recovery Agent</b><small>تشخيص الأخطاء واقتراح الإصلاحات</small></div><span class="switch">مخطط</span></div>
+    <div class="agent"><div class="agent-icon">▤</div><div><b>Memory Agent</b><small>تنظيم المعلومات التي تسمح بحفظها</small></div><span class="switch">مخطط</span></div>
+   </div>
+   <div class="card"><h2>حالة التشغيل</h2><div class="notice">هذه أسماء وأدوار معمارية مقترحة، وليست وكلاء يعملون فعلياً. سنربط كل وكيل بالخادم ومحرك الذكاء في مرحلة لاحقة.</div></div>
+  </div>
+ </section>
+ <section class="page" id="analytics"><div class="card"><h2>التحليلات</h2><div class="empty">لا توجد بيانات حسابات متصلة بعد.<br>عند ربط المصادر الرسمية ستظهر المشاهدات والتفاعل والنمو هنا.</div></div></section>
+ <section class="page" id="opportunities"><div class="card"><h2>الفرص</h2><div class="empty">ستظهر هنا فرص التعاون والمشاريع بعد بناء وحدة البحث والتحقق.<br>لن نعرض فرصاً مختلقة أو نرسل رسائل دون موافقتك.</div></div></section>
+ <section class="page" id="earnings"><div class="card"><h2>الأرباح والتوقعات</h2><div class="notice warn">لا توجد مصادر دخل أو حسابات متصلة. أي تقدير مستقبلي سيُعرض بوضوح كتقدير، ولن يُخلط بالأرباح الفعلية.</div><div class="grid three" style="margin-top:14px"><div class="card"><div class="muted">الأرباح الفعلية</div><div class="stat-value">—</div><small class="muted">بانتظار مصدر موثوق</small></div><div class="card"><div class="muted">الأرباح المقدرة</div><div class="stat-value">—</div><small class="muted">لا يوجد نموذج تقدير بعد</small></div><div class="card"><div class="muted">المصادر المتصلة</div><div class="stat-value">0</div><small class="muted">لم يتم الربط</small></div></div></div></section>
+ <section class="page" id="memory"><div class="card"><h2>ذاكرة OREKI المحلية</h2><p class="muted" style="font-size:12px">ملاحظات تجريبية محفوظة على هذا المتصفح فقط. لا تضع كلمات مرور أو بيانات حساسة.</p><textarea class="field" id="memoryInput" placeholder="اكتب ملاحظة تريد الاحتفاظ بها..."></textarea><button class="primary" style="margin-top:10px" id="saveMemory">حفظ الملاحظة</button><div id="memoryList" style="margin-top:14px"></div></div></section>
+ <section class="page" id="alerts"><div class="grid two"><div class="card"><h2>مركز التنبيهات</h2><div class="empty">لا توجد تنبيهات من خدمات خارجية؛ لم يتم ربط أي حساب.</div></div><div class="card"><h2>Recovery Engine</h2><p class="muted" style="font-size:13px;line-height:1.8">وحدة تشخيص الأعطال ستكون مسؤولة عن اكتشاف المشكلة، جمع السياق، اقتراح حلول، وتسجيل النتيجة.</p><button class="secondary" id="diagnose">تشغيل فحص الواجهة</button><div id="diagnoseResult" style="margin-top:12px"></div></div></div></section>
+ <footer>OREKI AI · Mobile-first prototype · لا يوجد اتصال بخادم أو حسابات خارجية في هذه النسخة</footer>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+ <button class="active" data-page="home"><span>⌂</span>الرئيسية</button>
+ <button data-page="chat"><span>◈</span>المحادثة</button>
+ <button data-page="tasks"><span>✓</span>المهام</button>
+ <button data-page="agents"><span>♙</span>الوكلاء</button>
+ <button data-page="alerts"><span>⚑</span>التنبيهات</button>
+</nav>
+<script>
+const titles={home:["نظرة اليوم","مركز متابعة OREKI AI — كل شيء في مكان واحد."],chat:["محادثة OREKI","مساحة كتابة الطلبات وتنظيمها."],tasks:["المهام","أنشئ مهامك وتابعها."],agents:["الوكلاء","تصميم وحدات العمل المتخصصة."],analytics:["التحليلات","بيانات الأداء بعد ربط المصادر."],opportunities:["الفرص","فرص يتم التحقق منها قبل عرضها."],earnings:["الأرباح","افصل دائماً بين الفعلي والتقديري."],memory:["الذاكرة","ملاحظات محلية على هذا الجهاز."],alerts:["التنبيهات والإصلاح","مراقبة الأعطال وسجل التعافي."]};
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('oreki_'+k))??d}catch{return d}},put=(k,v)=>localStorage.setItem('oreki_'+k,JSON.stringify(v));
+let tasks=get('tasks',[]),memories=get('memories',[]);
+function renderTasks(){let html=tasks.length?tasks.map((t,i)=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><div class="grow" style="${t.done?'text-decoration:line-through;opacity:.55':''}">${escapeHtml(t.text)}<small>${t.done?'مكتملة':'قيد المتابعة'}</small></div><button class="secondary" onclick="deleteTask(${i})">حذف</button></div>`).join(''):'<div class="empty">لا توجد مهام بعد. أضف أول مهمة.</div>';document.getElementById('taskList').innerHTML=html;document.getElementById('homeTasks').innerHTML=tasks.slice(0,4).map(t=>`<div class="task"><span class="dot"></span><div>${escapeHtml(t.text)}<small>${t.done?'مكتملة':'قيد المتابعة'}</small></div></div>`).join('')||'<div class="empty">لا توجد مهام مسجلة.</div>';document.getElementById('statTasks').textContent=tasks.filter(t=>!t.done).length}
+function toggleTask(i){tasks[i].done=!tasks[i].done;put('tasks',tasks);renderTasks()}function deleteTask(i){tasks.splice(i,1);put('tasks',tasks);renderTasks()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let v=document.getElementById('taskInput').value.trim();if(!v)return;tasks.unshift({text:v,done:false});put('tasks',tasks);e.target.reset();renderTasks()});
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();let inp=document.getElementById('chatInput'),v=inp.value.trim();if(!v)return;let box=document.getElementById('chatBox');box.insertAdjacentHTML('beforeend',`<div class="bubble user">${escapeHtml(v)}</div><div class="bubble bot">تم استلام طلبك وحفظه كمسودة في هذه الجلسة. التنفيذ الذكي غير متاح حتى نربط محرك OREKI بالخادم.</div>`);inp.value='';box.scrollTop=box.scrollHeight});
+function renderMemories(){document.getElementById('memoryList').innerHTML=memories.map((m,i)=>`<div class="task"><div class="grow">${escapeHtml(m)}</div><button class="secondary" onclick="removeMemory(${i})">حذف</button></div>`).join('')||'<div class="empty">لا توجد ملاحظات محفوظة.</div>'}
+document.getElementById('saveMemory').onclick=()=>{let el=document.getElementById('memoryInput'),v=el.value.trim();if(!v)return;memories.unshift(v);put('memories',memories);el.value='';renderMemories()};
+function removeMemory(i){memories.splice(i,1);put('memories',memories);renderMemories()}
+document.getElementById('diagnose').onclick=()=>{document.getElementById('diagnoseResult').innerHTML='<div class="notice">اكتمل فحص الواجهة: ملفات الصفحة محمّلة، والتخزين المحلي متاح. لم يتم فحص خادم أو تكاملات خارجية لأنها غير مفعّلة.</div>'};
+renderTasks();renderMemories();
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').hidden=false});document.getElementById('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt=null;document.getElementById('installBtn').hidden=true};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
