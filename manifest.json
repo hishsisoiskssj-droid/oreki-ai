@@ -1,0 +1,11 @@
+{
+  "name": "OREKI AI",
+  "short_name": "OREKI",
+  "description": "لوحة التحكم الشخصية لنظام OREKI AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c0a11",
+  "theme_color": "#100d18",
+  "lang": "ar",
+  "dir": "rtl"
+}
