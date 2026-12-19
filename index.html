@@ -3,472 +3,569 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c0a11">
 <title>OREKI AI</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
- --bg:#0c0a11;--panel:#17131f;--panel2:#201a2b;
- --purple:#9b6cff;--purple2:#7040c8;
- --text:#f5f0ff;--muted:#a69bb7;--red:#ff647c;
- --green:#53d6a0;--border:#30263d;
+--bg:#0c0a11;--panel:#17131f;--panel2:#211a2c;
+--purple:#9b6cff;--text:#f5f0ff;--muted:#a69bb7;
+--border:#30263d;--green:#53d6a0;--red:#ff647c;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,Tahoma,sans-serif;min-height:100vh;
-}
-button,input,textarea{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+button,input{font:inherit}
 button{cursor:pointer}
 .app{display:flex;min-height:100vh}
-.sidebar{
- width:235px;background:#100d18;border-left:1px solid var(--border);
- padding:24px 15px;display:flex;flex-direction:column;gap:10px;
-}
-.logo{font-size:25px;font-weight:bold;color:var(--purple);padding:12px}
+.sidebar{width:235px;background:#100d18;border-left:1px solid var(--border);
+padding:20px 14px;display:flex;flex-direction:column;gap:7px}
+.logo{font-size:24px;font-weight:bold;color:var(--purple);padding:12px}
 .logo small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
-.nav{
- border:0;background:transparent;color:var(--muted);
- text-align:right;padding:13px;border-radius:10px;
-}
+.nav{border:0;background:transparent;color:var(--muted);
+text-align:right;padding:13px;border-radius:10px}
 .nav:hover,.nav.active{background:var(--panel2);color:white}
-.main{flex:1;padding:25px;min-width:0}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.main{flex:1;padding:24px;min-width:0;max-width:1200px;margin:auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center}
 h1{font-size:25px;margin:0}
-.subtitle{color:var(--muted);font-size:13px;margin-top:8px}
-.page{display:none;margin-top:25px}
+.subtitle,.muted{color:var(--muted);font-size:13px}
+.page{display:none;margin-top:22px}
 .page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:20px;margin-bottom:15px;
-}
-.card h3{margin-top:0}
-.stat{font-size:28px;color:var(--purple);font-weight:bold}
-.muted{color:var(--muted);font-size:13px}
-input,textarea{
- width:100%;background:#100d18;border:1px solid var(--border);
- color:white;padding:13px;border-radius:9px;margin:7px 0;
-}
-button.primary{
- background:var(--purple2);color:white;border:0;
- padding:12px 18px;border-radius:9px;
-}
-button.secondary{
- background:var(--panel2);color:white;border:1px solid var(--border);
- padding:10px 14px;border-radius:9px;
-}
-button.danger{background:#48202d;color:#ffb5c0;border:0;padding:8px 12px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:18px;margin-bottom:14px}
+.stat{font-size:27px;color:var(--purple);font-weight:bold;margin-top:12px}
+input{width:100%;background:#100d18;border:1px solid var(--border);
+color:white;padding:13px;border-radius:9px;margin:7px 0}
+button.primary{background:#7040c8;color:white;border:0;padding:12px 18px;border-radius:9px}
+button.secondary{background:var(--panel2);color:white;
+border:1px solid var(--border);padding:10px 14px;border-radius:9px}
+button.danger{background:#48202d;color:#ffb5c0;border:0;padding:9px 12px;border-radius:8px}
 button:disabled{opacity:.5;cursor:not-allowed}
-.task{
- display:flex;align-items:center;gap:10px;
- background:#100d18;border:1px solid var(--border);
- padding:12px;border-radius:10px;margin:9px 0;
-}
+.notice{background:var(--panel2);border:1px solid var(--border);
+border-radius:9px;padding:12px;margin:12px 0;color:var(--muted);font-size:13px}
+.task{display:flex;align-items:center;gap:10px;background:#100d18;
+border:1px solid var(--border);padding:12px;border-radius:10px;margin:9px 0}
 .task .grow{flex:1;overflow-wrap:anywhere}
 .task.done .grow{text-decoration:line-through;color:var(--muted)}
-.notice{
- background:#211a2c;border:1px solid var(--border);
- border-radius:9px;padding:12px;margin:12px 0;color:var(--muted);
- font-size:13px;
-}
-.bubble{padding:12px;border-radius:12px;margin:10px 0;max-width:90%;overflow-wrap:anywhere}
+.bubble{padding:12px;border-radius:12px;margin:10px 0;
+max-width:90%;overflow-wrap:anywhere;line-height:1.7}
 .bubble.user{background:#35234e;margin-right:auto}
 .bubble.bot{background:var(--panel2);margin-left:auto}
+.chatbox{max-height:430px;overflow:auto;margin:15px 0}
 .auth{max-width:480px;margin:25px auto}
 .auth-actions{display:flex;gap:8px;flex-wrap:wrap}
-.empty{text-align:center;color:var(--muted);padding:25px}
 .hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:25px}
 @media(max-width:700px){
- .app{display:block}
- .sidebar{width:100%;height:auto;display:flex;flex-direction:row;overflow-x:auto;padding:9px}
- .logo{display:none}
- .nav{white-space:nowrap;padding:11px}
- .main{padding:16px}
+.app{display:block}
+.sidebar{width:100%;height:auto;flex-direction:row;overflow-x:auto;padding:8px}
+.logo{display:none}
+.nav{white-space:nowrap;padding:11px}
+.main{padding:15px}
 }
 </style>
 </head>
 <body>
+
 <div class="app">
- <aside class="sidebar">
-  <div class="logo">OREKI AI<small>PERSONAL AI SYSTEM</small></div>
-  <button class="nav active" data-page="home">⌂ الرئيسية</button>
-  <button class="nav" data-page="chat">◈ المحادثة</button>
-  <button class="nav" data-page="tasks">✓ المهام</button>
-  <button class="nav" data-page="agents">◎ الوكلاء</button>
-  <button class="nav" data-page="memory">▤ الذاكرة</button>
-  <button class="nav" data-page="analytics">▥ التحليلات</button>
-  <button class="nav" data-page="account">⚙ الحساب</button>
- </aside>
+<aside class="sidebar">
+<div class="logo">OREKI AI<small>PERSONAL AI SYSTEM</small></div>
+<button class="nav active" data-page="home">⌂ الرئيسية</button>
+<button class="nav" data-page="chat">◈ المحادثة</button>
+<button class="nav" data-page="tasks">✓ المهام</button>
+<button class="nav" data-page="agents">◎ الوكلاء</button>
+<button class="nav" data-page="memory">▤ الذاكرة</button>
+<button class="nav" data-page="analytics">▥ التحليلات</button>
+<button class="nav" data-page="account">⚙ الحساب</button>
+</aside>
 
- <main class="main">
-  <div class="topbar">
-   <div>
-    <h1 id="pageTitle">نظرة اليوم</h1>
-    <div class="subtitle">OREKI AI — مساعدك الشخصي</div>
-   </div>
-   <button class="secondary" id="installBtn" hidden>تثبيت التطبيق</button>
-  </div>
+<main class="main">
+<div class="topbar">
+<div>
+<h1 id="pageTitle">نظرة اليوم</h1>
+<div class="subtitle">OREKI AI — مساعدك الشخصي</div>
+</div>
+</div>
 
-  <section class="page active" id="home">
-   <div class="grid">
-    <div class="card"><div class="muted">حالة النظام</div><h3>OREKI AI</h3><div class="stat">نشط</div></div>
-    <div class="card"><div class="muted">المهام</div><h3>مهامك الحالية</h3><div class="stat" id="homeTaskCount">0</div></div>
-    <div class="card"><div class="muted">الحساب</div><h3 id="homeAccount">غير مسجل</h3><div class="muted" id="homeConnection">بانتظار تسجيل الدخول</div></div>
-   </div>
-   <div class="card">
-    <h3>مرحباً بك في OREKI AI</h3>
-    <p class="muted">مساحة واحدة لتنظيم مهامك وأفكارك ومتابعة أعمالك.</p>
-    <button class="primary" onclick="showPage('tasks')">افتح مركز المهام</button>
-   </div>
-   <div class="card">
-    <h3>المهام النشطة</h3>
-    <div id="homeTasks" class="muted">لا توجد مهام بعد.</div>
-   </div>
-  </section>
+<section class="page active" id="home">
+<div class="grid">
+<div class="card"><div class="muted">حالة النظام</div><h3>OREKI AI</h3><div class="stat">نشط</div></div>
+<div class="card"><div class="muted">المهام</div><h3>مهامك الحالية</h3><div class="stat" id="homeTaskCount">0</div></div>
+<div class="card"><div class="muted">الحساب</div><h3 id="homeAccount">غير مسجل</h3><div class="muted" id="homeConnection">بانتظار تسجيل الدخول</div></div>
+</div>
+<div class="card">
+<h3>مرحباً بك في OREKI AI</h3>
+<p class="muted">مساحة واحدة لتنظيم مهامك وأفكارك ومتابعة أعمالك.</p>
+<button class="primary" onclick="showPage('chat')">افتح المحادثة</button>
+</div>
+<div class="card"><h3>المهام النشطة</h3><div id="homeTasks" class="muted">لا توجد مهام بعد.</div></div>
+</section>
 
-  <section class="page" id="tasks">
-   <div class="card">
-    <h3>مركز المهام</h3>
-    <p class="muted">تُحفظ المهام في حسابك السحابي عند تسجيل الدخول.</p>
-    <form id="taskForm">
-     <input id="taskInput" placeholder="اكتب المهمة الجديدة..." maxlength="250" required>
-     <button class="primary" type="submit" id="addTaskBtn">إضافة مهمة</button>
-    </form>
-    <div id="taskNotice" class="notice">سجّل الدخول لحفظ مهامك سحابياً.</div>
-    <div id="taskList"></div>
-   </div>
-  </section>
+<section class="page" id="tasks">
+<div class="card">
+<h3>مركز المهام السحابي</h3>
+<p class="muted">تُحفظ المهام في حسابك عند تسجيل الدخول.</p>
+<form id="taskForm">
+<input id="taskInput" placeholder="اكتب المهمة الجديدة..." maxlength="250" required>
+<button class="primary" id="addTaskBtn">إضافة مهمة</button>
+</form>
+<div id="taskNotice" class="notice">سجّل الدخول لحفظ مهامك.</div>
+<div id="taskList"></div>
+</div>
+</section>
 
-  <section class="page" id="chat">
-   <div class="card">
-    <h3>محادثة OREKI</h3>
-    <div id="chatBox">
-     <div class="bubble bot">مرحباً، أنا واجهة OREKI AI. محرك الذكاء الاصطناعي لم يتم ربطه بعد.</div>
-    </div>
-    <form id="chatForm">
-     <input id="chatInput" placeholder="اكتب رسالتك..." required>
-     <button class="primary">إرسال</button>
-    </form>
-   </div>
-  </section>
+<section class="page" id="chat">
+<div class="card">
+<h3>محادثة OREKI AI</h3>
+<div id="chatStatus" class="notice">المحادثة جاهزة لاختبار الاتصال.</div>
+<div id="chatBox" class="chatbox">
+<div class="bubble bot">مرحباً! أنا OREKI AI. أرسل رسالتك لاختبار الاتصال.</div>
+</div>
+<form id="chatForm">
+<input id="chatInput" placeholder="اكتب رسالتك..." maxlength="8000" required>
+<button class="primary" id="sendBtn">إرسال</button>
+</form>
+</div>
+</section>
 
-  <section class="page" id="agents">
-   <div class="card">
-    <h3>وكلاء النظام</h3>
-    <div class="notice">إدارة الوكلاء وتشغيل المهام الآلية ستكون متاحة بعد ربط محركات التنفيذ.</div>
-    <p>وكيل البحث — <span class="muted">غير مربوط</span></p>
-    <p>وكيل صناعة المحتوى — <span class="muted">غير مربوط</span></p>
-    <p>وكيل التحليل — <span class="muted">غير مربوط</span></p>
-   </div>
-  </section>
+<section class="page" id="agents">
+<div class="card">
+<h3>وكلاء النظام</h3>
+<div class="notice">هذه وحدات مخططة، ولم يتم تشغيل وكلاء مستقلين بعد.</div>
+<p>وكيل البحث — <span class="muted">بانتظار الربط</span></p>
+<p>وكيل صناعة المحتوى — <span class="muted">بانتظار الربط</span></p>
+<p>وكيل التحليل — <span class="muted">بانتظار الربط</span></p>
+</div>
+</section>
 
-  <section class="page" id="memory">
-   <div class="card">
-    <h3>الذاكرة المحلية</h3>
-    <p class="muted">هذه الملاحظات محفوظة على هذا الجهاز فقط.</p>
-    <input id="memoryInput" placeholder="اكتب ملاحظة تريد حفظها...">
-    <button class="primary" id="saveMemory">حفظ الملاحظة</button>
-    <div id="memoryList"></div>
-   </div>
-  </section>
+<section class="page" id="memory">
+<div class="card">
+<h3>الذاكرة المحلية</h3>
+<p class="muted">ملاحظات محفوظة على هذا الجهاز فقط. لا تحفظ كلمات المرور أو المفاتيح هنا.</p>
+<input id="memoryInput" placeholder="اكتب ملاحظة تريد حفظها...">
+<button class="primary" id="saveMemory">حفظ الملاحظة</button>
+<div id="memoryList"></div>
+</div>
+</section>
 
-  <section class="page" id="analytics">
-   <div class="card">
-    <h3>التحليلات</h3>
-    <p class="muted">لا توجد بيانات أداء خارجية مرتبطة بالنظام حالياً.</p>
-   </div>
-  </section>
+<section class="page" id="analytics">
+<div class="card">
+<h3>التحليلات</h3>
+<p class="muted">لا توجد بيانات أداء خارجية مرتبطة حالياً.</p>
+</div>
+</section>
 
-  <section class="page" id="account">
-   <div class="card auth">
-    <h3>حساب OREKI</h3>
-    <div id="authStatus" class="notice">جارٍ الاتصال بـ Supabase...</div>
-    <div id="authForm">
-     <input id="authEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
-     <input id="authPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-     <div class="auth-actions">
-      <button class="primary" id="signUpBtn" type="button">إنشاء حساب</button>
-      <button class="secondary" id="signInBtn" type="button">تسجيل الدخول</button>
-      <button class="danger hidden" id="signOutBtn" type="button">تسجيل الخروج</button>
-     </div>
-    </div>
-   </div>
-  </section>
- </main>
+<section class="page" id="account">
+<div class="card auth">
+<h3>حساب OREKI</h3>
+<div id="authStatus" class="notice">جارٍ الاتصال بـ Supabase...</div>
+<div id="authForm">
+<input id="authEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+<input id="authPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+<div class="auth-actions">
+<button class="primary" id="signUpBtn" type="button">إنشاء حساب</button>
+<button class="secondary" id="signInBtn" type="button">تسجيل الدخول</button>
+<button class="danger hidden" id="signOutBtn" type="button">تسجيل الخروج</button>
+</div>
+</div>
+</div>
+</section>
+
+</main>
 </div>
 
 <script>
-const OREKI_SUPABASE_URL='https://omxnrzzmwjgoqfgeyghz.supabase.co';
-const OREKI_SUPABASE_PUBLISHABLE_KEY='sb_publishable_Kzsmk7cq-LOY6X66WL5uNg_SvwSex4F';
+const OREKI_SUPABASE_URL =
+'https://omxnrzzmwjgoqfgeyghz.supabase.co';
 
-let orekiSupabase=null;
-let currentUser=null;
-let tasks=[];
-let taskBusy=false;
-let memories=readLocal('memories',[]);
+const OREKI_SUPABASE_PUBLISHABLE_KEY =
+'sb_publishable_Kzsmk7cq-LOY6X66WL5uNg_SvwSex4F';
 
-function readLocal(key,fallback){
- try{return JSON.parse(localStorage.getItem('oreki_'+key))??fallback}
- catch{return fallback}
+const CHAT_FUNCTION_NAME = 'dynamic-processor';
+
+let orekiSupabase = null;
+let currentUser = null;
+let tasks = [];
+let memories = readLocal('memories', []);
+
+function readLocal(key, fallback) {
+ try {
+  return JSON.parse(localStorage.getItem('oreki_' + key)) ?? fallback;
+ } catch {
+  return fallback;
+ }
 }
-function writeLocal(key,value){
- localStorage.setItem('oreki_'+key,JSON.stringify(value));
+
+function writeLocal(key, value) {
+ localStorage.setItem('oreki_' + key, JSON.stringify(value));
 }
-function escapeHtml(value){
- return String(value).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+
+function escapeHtml(value) {
+ return String(value).replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
  }[c]));
 }
-function setAuthStatus(message,isError=false){
- const el=document.getElementById('authStatus');
- el.textContent=message;
- el.style.color=isError?'var(--red)':'var(--muted)';
-}
-function setTaskNotice(message,isError=false){
- const el=document.getElementById('taskNotice');
- el.textContent=message;
- el.style.color=isError?'var(--red)':'var(--muted)';
-}
-function showPage(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- document.getElementById(page).classList.add('active');
- const titles={
+
+function showPage(page) {
+ document.querySelectorAll('.page').forEach(p =>
+  p.classList.toggle('active', p.id === page)
+ );
+ document.querySelectorAll('.nav').forEach(b =>
+  b.classList.toggle('active', b.dataset.page === page)
+ );
+ const titles = {
   home:'نظرة اليوم',chat:'المحادثة',tasks:'مركز المهام',
-  agents:'الوكلاء',memory:'الذاكرة',analytics:'التحليلات',account:'الحساب'
+  agents:'الوكلاء',memory:'الذاكرة',
+  analytics:'التحليلات',account:'الحساب'
  };
- document.getElementById('pageTitle').textContent=titles[page]||'OREKI AI';
+ document.getElementById('pageTitle').textContent = titles[page];
 }
-document.querySelectorAll('.nav').forEach(btn=>{
- btn.addEventListener('click',()=>showPage(btn.dataset.page));
+
+document.querySelectorAll('.nav').forEach(btn => {
+ btn.addEventListener('click', () => showPage(btn.dataset.page));
 });
 
-function renderTasks(){
- const list=document.getElementById('taskList');
- document.getElementById('homeTaskCount').textContent=tasks.length;
- document.getElementById('homeTasks').innerHTML=tasks.length
-  ?tasks.slice(0,5).map(t=>`<div class="task ${t.done?'done':''}"><div class="grow">${escapeHtml(t.text)}</div></div>`).join('')
-  :'لا توجد مهام بعد.';
- if(!tasks.length){
-  list.innerHTML='<div class="empty">لا توجد مهام حتى الآن.</div>';
-  return;
- }
- list.innerHTML=tasks.map((t,i)=>`
-  <div class="task ${t.done?'done':''}">
-   <input type="checkbox" style="width:auto;margin:0" ${t.done?'checked':''} onchange="toggleTask(${i})">
-   <div class="grow">${escapeHtml(t.text)}</div>
-   <button class="danger" onclick="deleteTask(${i})">حذف</button>
-  </div>`).join('');
+function setAuthStatus(message, error=false) {
+ const el = document.getElementById('authStatus');
+ el.textContent = message;
+ el.style.color = error ? 'var(--red)' : 'var(--muted)';
 }
 
-async function loadCloudTasks(){
- if(!orekiSupabase||!currentUser)return;
- const {data,error}=await orekiSupabase.from('tasks')
-  .select('*').eq('user_id',currentUser.id)
-  .order('created_at',{ascending:false});
- if(error){
-  setTaskNotice('تعذر تحميل المهام: '+error.message,true);
+function setTaskNotice(message, error=false) {
+ const el = document.getElementById('taskNotice');
+ el.textContent = message;
+ el.style.color = error ? 'var(--red)' : 'var(--muted)';
+}
+
+function renderTasks() {
+ document.getElementById('homeTaskCount').textContent = tasks.length;
+
+ document.getElementById('homeTasks').innerHTML = tasks.length
+  ? tasks.slice(0,5).map(t =>
+    `<div class="task ${t.done?'done':''}">
+     <div class="grow">${escapeHtml(t.text)}</div>
+    </div>`
+   ).join('')
+  : 'لا توجد مهام بعد.';
+
+ const list = document.getElementById('taskList');
+
+ if (!tasks.length) {
+  list.innerHTML = '<div class="empty">لا توجد مهام حتى الآن.</div>';
   return;
  }
- tasks=(data||[]).map(t=>({
-  id:t.id,text:t.title,done:t.status==='completed'
+
+ list.innerHTML = tasks.map((t,i) => `
+  <div class="task ${t.done?'done':''}">
+   <input type="checkbox" style="width:auto;margin:0"
+    ${t.done?'checked':''} onchange="toggleTask(${i})">
+   <div class="grow">${escapeHtml(t.text)}</div>
+   <button class="danger" onclick="deleteTask(${i})">حذف</button>
+  </div>
+ `).join('');
+}
+
+async function loadCloudTasks() {
+ if (!orekiSupabase || !currentUser) return;
+
+ const {data,error} = await orekiSupabase
+  .from('tasks')
+  .select('*')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false});
+
+ if (error) {
+  setTaskNotice('تعذر تحميل المهام: ' + error.message,true);
+  return;
+ }
+
+ tasks = (data || []).map(t => ({
+  id:t.id,
+  text:t.title,
+  done:t.status === 'completed'
  }));
+
  renderTasks();
  setTaskNotice('تم تحميل مهامك السحابية بنجاح.');
 }
 
-async function addTask(text){
- if(taskBusy)return;
- taskBusy=true;
- document.getElementById('addTaskBtn').disabled=true;
- try{
-  if(!currentUser){
-   setTaskNotice('سجّل الدخول أولاً لإضافة المهام السحابية.',true);
-   return;
-  }
-  const {error}=await orekiSupabase.from('tasks').insert({
-   title:text,status:'pending'
+async function addTask(text) {
+ if (!currentUser) {
+  setTaskNotice('سجّل الدخول أولاً.',true);
+  return;
+ }
+
+ const btn = document.getElementById('addTaskBtn');
+ btn.disabled = true;
+
+ try {
+  const {error} = await orekiSupabase.from('tasks').insert({
+   title:text,
+   status:'pending'
   });
-  if(error)throw error;
+
+  if (error) throw error;
+  document.getElementById('taskInput').value = '';
   await loadCloudTasks();
- }catch(error){
-  setTaskNotice('تعذر إضافة المهمة: '+error.message,true);
- }finally{
-  taskBusy=false;
-  document.getElementById('addTaskBtn').disabled=false;
+ } catch(error) {
+  setTaskNotice('تعذر إضافة المهمة: ' + error.message,true);
+ } finally {
+  btn.disabled = false;
  }
 }
 
-async function toggleTask(i){
- const task=tasks[i];
- if(!task||!currentUser)return;
- const newDone=!task.done;
- const {error}=await orekiSupabase.from('tasks')
-  .update({status:newDone?'completed':'pending'})
-  .eq('id',task.id).eq('user_id',currentUser.id);
- if(error){
-  setTaskNotice('تعذر تحديث المهمة: '+error.message,true);
+async function toggleTask(i) {
+ const task = tasks[i];
+ if (!task || !currentUser) return;
+
+ const {error} = await orekiSupabase.from('tasks')
+  .update({status:task.done?'pending':'completed'})
+  .eq('id',task.id)
+  .eq('user_id',currentUser.id);
+
+ if (error) {
+  setTaskNotice('تعذر تحديث المهمة: ' + error.message,true);
   return;
  }
  await loadCloudTasks();
 }
 
-async function deleteTask(i){
- const task=tasks[i];
- if(!task||!currentUser)return;
- const {error}=await orekiSupabase.from('tasks')
-  .delete().eq('id',task.id).eq('user_id',currentUser.id);
- if(error){
-  setTaskNotice('تعذر حذف المهمة: '+error.message,true);
+async function deleteTask(i) {
+ const task = tasks[i];
+ if (!task || !currentUser) return;
+
+ const {error} = await orekiSupabase.from('tasks')
+  .delete()
+  .eq('id',task.id)
+  .eq('user_id',currentUser.id);
+
+ if (error) {
+  setTaskNotice('تعذر حذف المهمة: ' + error.message,true);
   return;
  }
  await loadCloudTasks();
 }
 
-document.getElementById('taskForm').addEventListener('submit',async e=>{
+document.getElementById('taskForm').addEventListener('submit', async e => {
  e.preventDefault();
- const input=document.getElementById('taskInput');
- const value=input.value.trim();
- if(!value)return;
- await addTask(value);
- if(currentUser)input.value='';
+ const input = document.getElementById('taskInput');
+ const value = input.value.trim();
+ if (value) await addTask(value);
 });
 
-function updateAuthUI(session){
- currentUser=session?.user||null;
- const signedIn=!!currentUser;
+function updateAuthUI(session) {
+ currentUser = session?.user || null;
+ const signedIn = !!currentUser;
+
  document.getElementById('signUpBtn').classList.toggle('hidden',signedIn);
  document.getElementById('signInBtn').classList.toggle('hidden',signedIn);
  document.getElementById('signOutBtn').classList.toggle('hidden',!signedIn);
- document.getElementById('homeAccount').textContent=signedIn?'متصل':'غير مسجل';
- document.getElementById('homeConnection').textContent=signedIn?'الحساب متصل بـ Supabase':'بانتظار تسجيل الدخول';
- if(signedIn){
-  setAuthStatus('تم تسجيل الدخول: '+(currentUser.email||'حسابك'));
+
+ document.getElementById('homeAccount').textContent =
+  signedIn ? 'متصل' : 'غير مسجل';
+
+ document.getElementById('homeConnection').textContent =
+  signedIn ? 'الحساب متصل بـ Supabase' : 'بانتظار تسجيل الدخول';
+
+ if (signedIn) {
+  setAuthStatus('تم تسجيل الدخول: ' + (currentUser.email || 'حسابك'));
   loadCloudTasks();
- }else{
-  tasks=[];
+ } else {
+  tasks = [];
   renderTasks();
   setAuthStatus('لم يتم تسجيل الدخول.');
   setTaskNotice('سجّل الدخول لعرض مهامك السحابية.');
  }
 }
 
-async function runOrekiAuth(action){
- if(!orekiSupabase){
-  setAuthStatus('اتصال Supabase غير جاهز.',true);
-  return;
- }
- const email=document.getElementById('authEmail').value.trim();
- const password=document.getElementById('authPassword').value;
- if(!email||!password){
+async function runOrekiAuth(action) {
+ const email = document.getElementById('authEmail').value.trim();
+ const password = document.getElementById('authPassword').value;
+
+ if (!email || !password) {
   setAuthStatus('أدخل البريد الإلكتروني وكلمة المرور.',true);
   return;
  }
+
  setAuthStatus('جارٍ تنفيذ الطلب...');
- try{
+
+ try {
   let result;
-  if(action==='signup'){
-   result=await orekiSupabase.auth.signUp({
+
+  if (action === 'signup') {
+   result = await orekiSupabase.auth.signUp({
     email,password,
-    options:{emailRedirectTo:'https://hishsisoiskssj-droid.github.io/oreki-ai/'}
+    options:{
+     emailRedirectTo:'https://hishsisoiskssj-droid.github.io/oreki-ai/'
+    }
    });
-  }else{
-   result=await orekiSupabase.auth.signInWithPassword({email,password});
+  } else {
+   result = await orekiSupabase.auth.signInWithPassword({
+    email,password
+   });
   }
-  if(result.error)throw result.error;
-  if(action==='signup'&&!result.data.session){
+
+  if (result.error) throw result.error;
+
+  if (action === 'signup' && !result.data.session) {
    setAuthStatus('تحقق من بريدك الإلكتروني لتأكيد الحساب.');
-  }else if(result.data.session){
+  } else if (result.data.session) {
    updateAuthUI(result.data.session);
    showPage('home');
   }
- }catch(error){
-  setAuthStatus('خطأ: '+error.message,true);
+ } catch(error) {
+  setAuthStatus('خطأ: ' + error.message,true);
  }
 }
 
-document.getElementById('signUpBtn').onclick=()=>runOrekiAuth('signup');
-document.getElementById('signInBtn').onclick=()=>runOrekiAuth('signin');
-document.getElementById('signOutBtn').onclick=async()=>{
- const {error}=await orekiSupabase.auth.signOut();
- if(error)setAuthStatus(error.message,true);
+document.getElementById('signUpBtn').onclick =
+ () => runOrekiAuth('signup');
+
+document.getElementById('signInBtn').onclick =
+ () => runOrekiAuth('signin');
+
+document.getElementById('signOutBtn').onclick = async () => {
+ const {error} = await orekiSupabase.auth.signOut();
+ if (error) setAuthStatus(error.message,true);
 };
 
-function renderMemories(){
- document.getElementById('memoryList').innerHTML=memories.map((m,i)=>`
-  <div class="task"><div class="grow">${escapeHtml(m)}</div>
-  <button class="danger" onclick="removeMemory(${i})">حذف</button></div>
- `).join('')||'<div class="empty">لا توجد ملاحظات محفوظة.</div>';
+function addBubble(message, type) {
+ const box = document.getElementById('chatBox');
+ const bubble = document.createElement('div');
+ bubble.className = 'bubble ' + type;
+ bubble.textContent = message;
+ box.appendChild(bubble);
+ box.scrollTop = box.scrollHeight;
 }
-function removeMemory(i){
+
+function setChatStatus(message, error=false) {
+ const el = document.getElementById('chatStatus');
+ el.textContent = message;
+ el.style.color = error ? 'var(--red)' : 'var(--muted)';
+}
+
+document.getElementById('chatForm').addEventListener('submit', async e => {
+ e.preventDefault();
+
+ const input = document.getElementById('chatInput');
+ const sendBtn = document.getElementById('sendBtn');
+ const message = input.value.trim();
+
+ if (!message) return;
+
+ if (!orekiSupabase || !currentUser) {
+  setChatStatus('سجّل الدخول أولاً لاستخدام المحادثة.',true);
+  return;
+ }
+
+ addBubble(message,'user');
+ input.value = '';
+ sendBtn.disabled = true;
+ sendBtn.textContent = 'جارٍ الإرسال...';
+ setChatStatus('جارٍ الاتصال بخادم OREKI AI...');
+
+ try {
+  const {data,error} = await orekiSupabase.functions.invoke(
+   CHAT_FUNCTION_NAME,
+   {body:{message:message}}
+  );
+
+  if (error) {
+   let details = error.message || 'تعذر الاتصال بالدالة.';
+   if (error.context && typeof error.context.json === 'function') {
+    try {
+     const body = await error.context.json();
+     if (body.error) details = body.error;
+    } catch {}
+   }
+   throw new Error(details);
+  }
+
+  if (!data) throw new Error('لم تصل استجابة من الخادم.');
+
+  addBubble(
+   data.reply || data.message || 'وصلت الرسالة إلى الخادم.',
+   'bot'
+  );
+
+  setChatStatus(
+   data.ai_connected
+    ? 'تم الاتصال بمحرك الذكاء الاصطناعي.'
+    : 'وصلت الرسالة إلى الدالة بنجاح. محرك الذكاء الاصطناعي لم يُربط بعد.'
+  );
+
+ } catch(error) {
+  addBubble('تعذر إرسال الرسالة: ' + error.message,'bot');
+  setChatStatus('حدث خطأ في الاتصال.',true);
+ } finally {
+  sendBtn.disabled = false;
+  sendBtn.textContent = 'إرسال';
+ }
+});
+
+function renderMemories() {
+ document.getElementById('memoryList').innerHTML =
+  memories.map((m,i) => `
+   <div class="task">
+    <div class="grow">${escapeHtml(m)}</div>
+    <button class="danger" onclick="removeMemory(${i})">حذف</button>
+   </div>
+  `).join('') || '<div class="empty">لا توجد ملاحظات محفوظة.</div>';
+}
+
+function removeMemory(i) {
  memories.splice(i,1);
  writeLocal('memories',memories);
  renderMemories();
 }
-document.getElementById('saveMemory').onclick=()=>{
- const input=document.getElementById('memoryInput');
- const value=input.value.trim();
- if(!value)return;
+
+document.getElementById('saveMemory').onclick = () => {
+ const input = document.getElementById('memoryInput');
+ const value = input.value.trim();
+ if (!value) return;
  memories.unshift(value);
  writeLocal('memories',memories);
- input.value='';
+ input.value = '';
  renderMemories();
 };
 
-document.getElementById('chatForm').addEventListener('submit',e=>{
- e.preventDefault();
- const input=document.getElementById('chatInput');
- const value=input.value.trim();
- if(!value)return;
- const box=document.getElementById('chatBox');
- box.insertAdjacentHTML('beforeend',`
-  <div class="bubble user">${escapeHtml(value)}</div>
-  <div class="bubble bot">تم استلام رسالتك. محرك الذكاء الاصطناعي لم يتم ربطه بعد.</div>
- `);
- input.value='';
- box.scrollTop=box.scrollHeight;
-});
-
-function initializeSupabase(){
- if(!window.supabase?.createClient){
+function initializeSupabase() {
+ if (!window.supabase?.createClient) {
   setAuthStatus('تعذر تحميل مكتبة Supabase.',true);
   return;
  }
- try{
-  orekiSupabase=window.supabase.createClient(
-   OREKI_SUPABASE_URL,OREKI_SUPABASE_PUBLISHABLE_KEY,
-   {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
+
+ try {
+  orekiSupabase = window.supabase.createClient(
+   OREKI_SUPABASE_URL,
+   OREKI_SUPABASE_PUBLISHABLE_KEY,
+   {auth:{
+    persistSession:true,
+    autoRefreshToken:true,
+    detectSessionInUrl:true
+   }}
   );
-  orekiSupabase.auth.onAuthStateChange((_event,session)=>{
-   setTimeout(()=>updateAuthUI(session),0);
+
+  orekiSupabase.auth.onAuthStateChange((_event,session) => {
+   setTimeout(() => updateAuthUI(session),0);
   });
-  orekiSupabase.auth.getSession().then(({data,error})=>{
-   if(error)setAuthStatus(error.message,true);
+
+  orekiSupabase.auth.getSession().then(({data,error}) => {
+   if (error) setAuthStatus(error.message,true);
    else updateAuthUI(data.session);
   });
- }catch(error){
-  setAuthStatus('تعذر إعداد الاتصال: '+error.message,true);
+
+ } catch(error) {
+  setAuthStatus('تعذر إعداد الاتصال: ' + error.message,true);
  }
 }
 
 renderTasks();
 renderMemories();
 initializeSupabase();
-
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
- e.preventDefault();
- deferredPrompt=e;
- document.getElementById('installBtn').hidden=false;
-});
-document.getElementById('installBtn').onclick=async()=>{
- if(!deferredPrompt)return;
- deferredPrompt.prompt();
- deferredPrompt=null;
- document.getElementById('installBtn').hidden=true;
-};
 </script>
 </body>
 </html>
